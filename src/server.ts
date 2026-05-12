@@ -61,6 +61,23 @@ app.post('/api/echo', (req: Request, res: Response) => {
   res.json({ ok: true, received: req.body ?? null });
 });
 
+app.post('/api/login', (req: Request, res: Response) => {
+  const { email, password } = req.body ?? {};
+
+  if (typeof email !== 'string' || typeof password !== 'string') {
+    res.status(400).json({ error: { message: 'email and password are required', code: 'INVALID_INPUT' } });
+    return;
+  }
+
+  if (!email || !password) {
+    res.status(400).json({ error: { message: 'email and password must not be empty', code: 'INVALID_INPUT' } });
+    return;
+  }
+
+  // TODO: replace with real credential verification
+  res.json({ ok: true, message: 'login successful' });
+});
+
 // Basic error handler (keeps API errors consistent).
 app.use((err: unknown, _req: Request, res: Response<ApiErrorResponse>, _next: NextFunction) => {
   const message = err instanceof Error ? err.message : 'Unexpected error';
