@@ -61,6 +61,18 @@ app.post('/api/echo', (req: Request, res: Response) => {
   res.json({ ok: true, received: req.body ?? null });
 });
 
+app.post('/api/login', (req: Request, res: Response) => {
+  const { username, password } = req.body ?? {};
+
+  if (!username || !password) {
+    res.status(400).json({ error: { message: 'username and password are required', code: 'MISSING_CREDENTIALS' } });
+    return;
+  }
+
+  // Placeholder: replace with real auth logic
+  res.json({ ok: true, message: 'login successful' });
+});
+
 // Basic error handler (keeps API errors consistent).
 app.use((err: unknown, _req: Request, res: Response<ApiErrorResponse>, _next: NextFunction) => {
   const message = err instanceof Error ? err.message : 'Unexpected error';

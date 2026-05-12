@@ -21,4 +21,5 @@ Default port is `4002` (override with `PORT`).
 - `GET /api/status`
 - `GET /api/health`
 - `POST /api/echo`
+- `POST /api/login` — `{ username, password }` 로그인 처리
 
