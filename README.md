@@ -21,4 +21,5 @@ Default port is `4002` (override with `PORT`).
 - `GET /api/status`
 - `GET /api/health`
 - `POST /api/echo`
+- `POST /api/login` — body `{ "username": string, "password": string }`. Dev defaults: `admin` / `password` (override via `DEV_USERNAME` / `DEV_PASSWORD`). Set `AUTH_SECRET` in non-dev environments.
 
